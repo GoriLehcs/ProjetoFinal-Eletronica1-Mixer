@@ -1466,7 +1466,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "r=1.1k"
+		(property "Sim.Params" "r=750"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6509,7 +6509,7 @@
 				)
 			)
 		)
-		(property "Value" "1.2k"
+		(property "Value" "2k"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "f714407d-e076-45e7-ae36-a68254da3c42")
@@ -7307,7 +7307,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "22k"
 			(at 5.08 2.37 270)
 			(layer "F.Fab")
 			(uuid "0e162a03-f06a-499d-9021-d0c237f60587")

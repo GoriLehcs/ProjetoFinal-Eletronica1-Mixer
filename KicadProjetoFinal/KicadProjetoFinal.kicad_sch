@@ -6051,7 +6051,7 @@
 				)
 			)
 		)
-		(property "Value" "1.2k"
+		(property "Value" "2k"
 			(at 97.79 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8607,7 +8607,7 @@
 				)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "22k"
 			(at 158.75 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9696,7 +9696,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "r=1.1k"
+		(property "Sim.Params" "r=750"
 			(at 127 102.87 0)
 			(hide yes)
 			(show_name no)
