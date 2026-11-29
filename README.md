@@ -1,6 +1,6 @@
 # Projeto Final — Eletrônica 1 (ES238, UFPE): Mixer
 
-Mixer com MOSFET: somador inversor → MOSFET em fonte comum operando na lei quadrática → passa-baixa MFB (15,3 kHz) → passa-alta Sallen-Key (5,1 kHz). Com portadora de 10 kHz e modulante de 1 kHz, a saída é um sinal AM com bandas laterais em 9 e 11 kHz (índice de modulação ≈ 0,34 na simulação).
+Mixer com MOSFET: somador inversor → MOSFET em fonte comum operando na lei quadrática → passa-baixa MFB (15,3 kHz) → passa-alta Sallen-Key (5,1 kHz). Com portadora de 10 kHz e modulante de 1 kHz, a saída contém a portadora e as bandas laterais em 9 e 11 kHz. Na configuração final (teste 11) o sinal é um AM sobremodulado (m ≈ 1,33, pico de cerca de 2,2 V), mais próximo do produto ideal entre os dois sinais; nas primeiras configurações era um AM com m ≈ 0,34.
 
 ## Estrutura
 
@@ -21,18 +21,18 @@ Mixer com MOSFET: somador inversor → MOSFET em fonte comum operando na lei qua
 
 ## Valores atuais
 
-Numeração após a reanotação de 23/11/2026. A configuração elétrica é a do teste 9; a única mudança é que R7 = 21,1 kΩ passou a ser 20 kΩ fixo + trimpot de 2 kΩ (RV2), ajustado na simulação para 1,1 kΩ.
+Numeração após a reanotação de 23/11/2026; configuração do teste 11 (versão final, ajustada em 29/11/2026). Em relação ao teste 9, mudaram R3 (1,2 → 2 kΩ), R8 (47 → 22 kΩ) e o ajuste de RV2 (1,1 kΩ → 750 Ω). A instrução de abertura e simulação está em `KicadProjetoFinal/LEIA-ME.txt`.
 
 | Componente | Valor | Função |
 | --- | --- | --- |
 | R1, R2 | 100 kΩ | Entradas do somador (portadora e voz) |
-| R3 | 1,2 kΩ | Realimentação do somador (ganho −0,012) |
+| R3 | 2 kΩ | Realimentação do somador (ganho −0,02) |
 | R4 | 220 Ω | Isolamento da carga capacitiva da porta |
 | C3 | 220 nF | Acoplamento da porta |
-| R5, R6 + RV2 | 100 kΩ, 20 kΩ + 2 kΩ (≈ 1,1 kΩ) | Polarização da porta (VG ≈ −7,818 V, VOV ≈ 58 mV) |
+| R5, R6 + RV2 | 100 kΩ, 20 kΩ + trimpot de 2 kΩ (750 Ω na simulação) | Polarização da porta: Q1 no limiar de condução |
 | Q1 | IRF640N | Elemento não linear |
 | R7 | 330 Ω | Dreno |
-| R8, R9, R10, C6, C7 | 47 kΩ, 11 kΩ, 3 kΩ, 3,3 nF, 1 nF | Passa-baixa MFB |
+| R8, R9, R10, C6, C7 | 22 kΩ, 11 kΩ, 3 kΩ, 3,3 nF, 1 nF | Passa-baixa MFB (ganho em CC −0,5) |
 | C9, C10, R11, R12 | 2,2 nF, 2,2 nF, 10 kΩ, 20 kΩ | Passa-alta Sallen-Key |
 | U1 | TL084 | A: somador, B: passa-baixa, C: passa-alta, D: sem uso (seguidor) |
 | RV1 | 100 kΩ | Nível da voz (divisor entre o microfone e R2) |
@@ -51,6 +51,7 @@ Numeração após a reanotação de 23/11/2026. A configuração elétrica é a 
 - **Um jumper de fio** (trilha em F.Cu entre dois furos de GND, perto de J3): liga ao plano a ilha do pino de GND de J3, cercada pelas trilhas de +12 V e −12 V.
 - DRC (`DRC.rpt`): nenhum erro, nenhum pad desconectado; restam só avisos de serigrafia, que a fresagem não usa.
 - Na montagem, os bornes devem ficar com a entrada do fio voltada para a borda da placa.
+- Com Q1 no limiar, a corrente de dreno depende muito da tensão de limiar real do transistor, que varia entre peças: RV2 deve ser ajustado na bancada observando a saída no osciloscópio (os 750 Ω valem para o modelo SPICE da Infineon).
 
 ## Registro dos testes
 
@@ -67,7 +68,8 @@ Os testes usam a numeração anterior à reanotação (por exemplo, R7 = 21,1 k�
 | `teste7.csv` | R3 = 1,2 kΩ, saída exportada | AM completo na saída: 751 mV (10 kHz), 132 e 123 mV (9 e 11 kHz) |
 | `teste7img.png` | — | Captura do simulador do teste 7 |
 | `teste8.csv` | R7 = 21,2 kΩ (VOV ≈ 74 mV) | Bandas laterais caíram ≈ 30% pela realimentação via capacitância porta-dreno |
-| `teste9.csv` | R4 (pull-down) retirado, R7 = 21,1 kΩ, V2 com polaridade corrigida | Configuração atual; resultado idêntico ao do teste 7 |
+| `teste9.csv` | R4 (pull-down) retirado, R7 = 21,1 kΩ, V2 com polaridade corrigida | Resultado idêntico ao do teste 7 |
+| teste 10 e 11 (dados não incluídos) | Numeração nova: R3 = 2 kΩ, R8 = 22 kΩ, RV2 = 750 Ω | Versão final: AM sobremodulado, m ≈ 1,33, pico ≈ 2,2 V |
 
 ## Observações
 

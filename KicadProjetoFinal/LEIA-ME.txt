@@ -1,0 +1,30 @@
+MIXER - VERSÃO FINAL (configuração do teste 11)
+================================================
+
+ARQUIVO PARA ABRIR:   KicadProjetoFinal.kicad_pro
+
+Como rodar a simulação
+1. Feche qualquer KiCad que estiver aberto.
+2. Dê dois cliques em KicadProjetoFinal.kicad_pro (precisa do KiCad 10).
+3. No KiCad, abra o Editor de Esquemático.
+4. Confira se é a versão certa: R3 tem que mostrar 2k.
+5. Menu Inspecionar -> Simulador, e clique em Executar (botão "play").
+   A simulação (.tran de 5 ms) e os gráficos já vêm configurados:
+   dreno, porta, saída e soma.
+
+Resultado esperado na saída
+Pacotes de 10 kHz separados por trechos praticamente parados
+(AM sobremodulado, m ≈ 1,33), com pico de cerca de 2,2 V.
+
+Valores que mudaram em relação à versão antiga
+- R3 (realimentação do somador): 1,2 kΩ -> 2 kΩ
+- RV2 (trimpot da polarização): ajustado em 750 Ω (antes 1,1 kΩ),
+  transistor polarizado no limiar
+- R8 (entrada do passa-baixa): 47 kΩ -> 22 kΩ
+- R7 (dreno): 330 Ω (sem mudança)
+
+Outros arquivos desta pasta (não mexer)
+- KicadProjetoFinal.kicad_sch / .kicad_pcb / .wbk: esquemático, placa
+  e configuração do simulador
+- modelos/: modelos SPICE do IRF640N e do TL084 usados na simulação
+- Mixer.pretty/ e fp-lib-table: footprints da placa
