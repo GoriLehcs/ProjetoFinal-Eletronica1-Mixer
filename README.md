@@ -38,17 +38,18 @@ Numeração após a reanotação de 23/11/2026; configuração do teste 11 (vers
 | RV1 | 100 kΩ | Nível da voz (divisor entre o microfone e R2) |
 | U2, C5, C8 | L7805, 330 nF, 100 nF | 5 V para o módulo de microfone MAX4466 |
 | C1, C2, C4 | 100 nF | Desacoplamento: +12 V e −12 V junto ao TL084; +12 V junto a R7 |
-| J1 / J2 / J3 / J4 | KF301 2 vias / barra 1×3 / KF301 3 vias / KF301 2 vias | Portadora / microfone (VCC, GND, OUT) / alimentação (+12 V, GND, −12 V) / saída |
+| J1 / J2 / J3 / J4 | KF301 2 vias / barra 1×3 / KF301 3 vias / KF301 2 vias | Portadora / microfone (VCC, GND, OUT) / alimentação (pino 1 = −12 V, 2 = GND, 3 = +12 V) / saída |
 | Alimentação | ±12 V | |
 
 ## Placa (face única, fresagem CNC)
 
-- Placa de 90 × 62 mm, cobre só na face inferior (B.Cu), com quatro furos M3 de 3,2 mm nos cantos.
+- Placa de 85 × 56 mm, cobre só na face inferior (B.Cu), com quatro furos M3 de 3,2 mm nos cantos.
 - Regras de projeto: trilha de 0,8 mm (sinal) e 1,2 mm (alimentação), isolação de 0,5 mm, 1 mm de distância até a borda.
 - Footprints da biblioteca `Mixer`: ilhas de 2,2 a 3,0 mm; nos componentes com passo de 2,54 mm as ilhas são ovais, alongadas na direção perpendicular à fileira.
 - Roteamento feito com o Freerouting a partir de `KicadProjetoFinal_1face.dsn` (só a camada B.Cu; GND deixado para o plano de cobre). `KicadProjetoFinal.dsn` é a exportação original do KiCad.
 - GND por plano de cobre na face inferior, com ligação sólida dos pads (sem alívio térmico, para não deixar pontes estreitas na fresagem).
-- **Um jumper de fio** (trilha em F.Cu entre dois furos de GND, perto de J3): liga ao plano a ilha do pino de GND de J3, cercada pelas trilhas de +12 V e −12 V.
+- **Dois jumpers de fio** na face dos componentes, JP1 (furos a 10,16 mm) e JP2 (furos a 7,62 mm), ambos em GND. JP1 liga ao plano principal a ilha de terra de J4; JP2 liga a ilha de J2 (pino 2) e RV1 (pino 3), cercada pelas trilhas de +5 V, do pino 3 de J2 e de R2. Os dois footprints têm o grupo de pads jumpeados `("1" "2")` (recurso do KiCad 10), para o DRC considerar os furos de cada jumper ligados entre si; não constam no esquemático.
+- J3, visto pela face dos componentes com o borne na borda superior: +12 V à esquerda, GND no centro e −12 V à direita.
 - DRC (`DRC.rpt`): nenhum erro, nenhum pad desconectado; restam só avisos de serigrafia, que a fresagem não usa.
 - Na montagem, os bornes devem ficar com a entrada do fio voltada para a borda da placa.
 - Com Q1 no limiar, a corrente de dreno depende muito da tensão de limiar real do transistor, que varia entre peças: RV2 deve ser ajustado na bancada observando a saída no osciloscópio (os 750 Ω valem para o modelo SPICE da Infineon).
