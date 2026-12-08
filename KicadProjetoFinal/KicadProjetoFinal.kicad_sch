@@ -7276,8 +7276,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x03")
-		(at 33.02 135.89 0)
-		(mirror y)
+		(at 33.02 135.89 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
@@ -7328,7 +7327,7 @@
 				)
 			)
 		)
-		(property "Description" "Borne KF301 3 vias: 1 = +12 V, 2 = GND, 3 = -12 V"
+		(property "Description" "Borne KF301 3 vias: 1 = -12 V, 2 = GND, 3 = +12 V"
 			(at 33.02 135.89 0)
 			(hide yes)
 			(show_name no)
