@@ -51,6 +51,8 @@ Numeração após a reanotação de 23/11/2026; configuração do teste 11 (vers
 - **Dois jumpers de fio** na face dos componentes, JP1 (furos a 10,16 mm) e JP2 (furos a 7,62 mm), ambos em GND. JP1 liga ao plano principal a ilha de terra de J4; JP2 liga a ilha de J2 (pino 2) e RV1 (pino 3), cercada pelas trilhas de +5 V, do pino 3 de J2 e de R2. Os dois footprints têm o grupo de pads jumpeados `("1" "2")` (recurso do KiCad 10), para o DRC considerar os furos de cada jumper ligados entre si; não constam no esquemático.
 - J3, visto pela face dos componentes com o borne na borda superior: +12 V à esquerda, GND no centro e −12 V à direita.
 - DRC (`DRC.rpt`): nenhum erro, nenhum pad desconectado; restam só avisos de serigrafia, que a fresagem não usa.
+- Arquivos de fabricação em `KicadProjetoFinal/gerbers/`: cobre (`B_Cu.gbr`), contorno com os furos M3 (`Edge_Cuts.gbr`) e furação (`PTH.drl`; `NPTH.drl` vazio), também reunidos em `Mixer_gerbers.zip`.
+- Assinatura espelhada no cobre, no canto superior esquerdo: "Mixer - ES238", "UFPE 2026", "LEHCS e Álvaro".
 - Na montagem, os bornes devem ficar com a entrada do fio voltada para a borda da placa.
 - Com Q1 no limiar, a corrente de dreno depende muito da tensão de limiar real do transistor, que varia entre peças: RV2 deve ser ajustado na bancada observando a saída no osciloscópio (os 750 Ω valem para o modelo SPICE da Infineon).
 
